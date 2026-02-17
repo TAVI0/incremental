@@ -1,0 +1,54 @@
+[gd_scene load_steps=10 format=3 uid="uid://ccpt2qu2rgxdw"]
+
+[ext_resource type="ArrayMesh" uid="uid://b25byks6awdwq" path="res://assets/naturePack_001.obj" id="1_32lhk"]
+[ext_resource type="PackedScene" uid="uid://byqlovobsf07r" path="res://scenes/Player.tscn" id="2_7g83o"]
+[ext_resource type="ArrayMesh" uid="uid://cf0hu3ejds3qj" path="res://assets/naturePack_066.obj" id="2_d1c63"]
+[ext_resource type="PackedScene" uid="uid://c4wj28s3tr10m" path="res://scenes/Item.tscn" id="4_d1c63"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_d1c63"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_7g83o"]
+data = PackedVector3Array(0, 0, 0, 3, 0.29999998, 0, 3, 0, 0, 3, 0.29999998, 0, 0, 0, 0, 0, 0.29999998, 0, 0, 0.29999998, -3, 3, 0.29999998, 0, 0, 0.29999998, 0, 3, 0.29999998, 0, 0, 0.29999998, -3, 3, 0.29999998, -3, 3, 0, -3, 3, 0.29999998, 0, 3, 0.29999998, -3, 3, 0.29999998, 0, 3, 0, -3, 3, 0, 0, 3, 0, -3, 0, 0, 0, 3, 0, 0, 0, 0, 0, 3, 0, -3, 0, 0, -3, 0, 0.29999998, -3, 0, 0, 0, 0, 0, -3, 0, 0, 0, 0, 0.29999998, -3, 0, 0.29999998, 0, 3, 0, -3, 0, 0.29999998, -3, 0, 0, -3, 0, 0.29999998, -3, 3, 0, -3, 3, 0.29999998, -3)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7g83o"]
+
+[sub_resource type="Sky" id="Sky_d1c63"]
+sky_material = SubResource("ProceduralSkyMaterial_7g83o")
+
+[sub_resource type="Environment" id="Environment_1lgw5"]
+background_mode = 2
+sky = SubResource("Sky_d1c63")
+
+[node name="World" type="Node3D"]
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_d1c63")
+
+[node name="Floor" type="StaticBody3D" parent="NavigationRegion3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/Floor"]
+transform = Transform3D(10.075, 0, 0, 0, 10.075, 0, 0, 0, 10.075, 0, 0, 0)
+mesh = ExtResource("1_32lhk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Floor"]
+transform = Transform3D(10.075, 0, 0, 0, 10.075, 0, 0, 0, 10.075, 0, 0, 0)
+shape = SubResource("ConcavePolygonShape3D_7g83o")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.999818, 0, -0.019075291, 0.018103551, 0.31510246, 0.94888496, 0.0060106707, -0.9490577, 0.3150451, -5.287702, 25.422497, -20.516094)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="NaturePack066" type="MeshInstance3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.365107, 3.0224998, -12.752958)
+mesh = ExtResource("2_d1c63")
+skeleton = NodePath("../..")
+
+[node name="Player" parent="." instance=ExtResource("2_7g83o")]
+transform = Transform3D(-0.88086605, 0, 0.4733658, 0, 1, 0, -0.4733658, 0, -0.88086605, 28.571697, 4.0225, -27.390596)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1lgw5")
+
+[node name="Item" parent="." instance=ExtResource("4_d1c63")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.990664, 3.3224995, -20.389868)
