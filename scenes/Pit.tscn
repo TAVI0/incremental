@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://bxe1fpsai1ld4"]
+
+[ext_resource type="Script" uid="uid://c0pbsxm51ipc3" path="res://scripts/pit.gd" id="1_pit"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_pit"]
+height = 3.0
+radius = 1.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pit"]
+top_radius = 1.5
+bottom_radius = 1.5
+height = 3.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pit"]
+albedo_color = Color(0.1, 0.1, 0.15, 1)
+metallic = 0.3
+roughness = 0.7
+
+[node name="Pit" type="Area3D"]
+collision_mask = 3
+script = ExtResource("1_pit")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
+shape = SubResource("CylinderShape3D_pit")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
+mesh = SubResource("CylinderMesh_pit")
+surface_material_override/0 = SubResource("StandardMaterial3D_pit")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
