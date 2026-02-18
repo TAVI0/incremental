@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://ddnqviyn0vkq4"]
+
+[ext_resource type="Script" uid="uid://bdgi43l6vc386" path="res://scripts/generator.gd" id="1_o18s6"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hsrmp"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_3ih3x"]
+height = 3.371582
+
+[node name="Generator" type="RigidBody3D"]
+script = ExtResource("1_o18s6")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7, 0, 0, 0, 1.23, 0, 0, 0, 0.7, 0, 0, 0)
+mesh = SubResource("CylinderMesh_hsrmp")
+skeleton = NodePath("")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.745, 0, 0, 0, 0.745, 0, 0, 0, 0.745, 0, 0.027879095, 0)
+shape = SubResource("CylinderShape3D_3ih3x")
+
+[node name="spawn" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2366464, 0)

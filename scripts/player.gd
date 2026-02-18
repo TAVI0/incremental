@@ -24,9 +24,9 @@ func _ready() -> void:
 
 # Maneja inputs que no son de movimiento
 func _unhandled_input(event: InputEvent) -> void:
-	# ESC para mostrar cursor
+	# ESC para pausar el juego
 	if event.is_action_pressed("ui_cancel"):
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		GameManager.toggle_pause()
 	
 	# Clicks del mouse
 	if event is InputEventMouseButton and event.pressed:
@@ -35,8 +35,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		else:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED  # Cualquier otro clic captura cursor
 		
-	# Movimiento del mouse para rotar cámara
-	if event is InputEventMouseMotion:
+	# Movimiento del mouse para rotar cámara (solo si no está pausado)
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		rotate_y(-event.relative.x * SENSIBILITY_MOUSE)  # Rotación horizontal del player
 		pitch -= event.relative.y * SENSIBILITY_MOUSE  # Acumula rotación vertical
 		pitch = clamp(pitch, deg_to_rad(-PITCH_LIMIT), deg_to_rad(PITCH_LIMIT))  # Limita a ±89°

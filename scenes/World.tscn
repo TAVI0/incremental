@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://ccpt2qu2rgxdw"]
+[gd_scene load_steps=16 format=3 uid="uid://ccpt2qu2rgxdw"]
 
 [ext_resource type="Script" uid="uid://d35pwfbhalaut" path="res://scripts/floor.gd" id="1_1lgw5"]
 [ext_resource type="ArrayMesh" uid="uid://b25byks6awdwq" path="res://assets/naturePack_001.obj" id="1_32lhk"]
@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" uid="uid://bxe1fpsai1ld4" path="res://scenes/Pit.tscn" id="3_hlk0d"]
 [ext_resource type="PackedScene" uid="uid://c4wj28s3tr10m" path="res://scenes/Item.tscn" id="4_d1c63"]
 [ext_resource type="Script" uid="uid://b3d2ogletl3a8" path="res://scripts/score_ui.gd" id="7_0uv0p"]
+[ext_resource type="PackedScene" uid="uid://ddnqviyn0vkq4" path="res://scenes/Generator.tscn" id="8_b3faq"]
+[ext_resource type="PackedScene" uid="uid://b8j3k4m5n6o7p8q9" path="res://scenes/PauseMenu.tscn" id="9_pause"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_d1c63"]
 
@@ -78,3 +80,8 @@ offset_bottom = 23.0
 grow_horizontal = 0
 horizontal_alignment = 2
 script = ExtResource("7_0uv0p")
+
+[node name="Generator" parent="." instance=ExtResource("8_b3faq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.730091, 4.252497, -8.4254465)
+
+[node name="PauseMenu" parent="." instance=ExtResource("9_pause")]
