@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://ccpt2qu2rgxdw"]
+[gd_scene load_steps=17 format=3 uid="uid://ccpt2qu2rgxdw"]
 
 [ext_resource type="Script" uid="uid://d35pwfbhalaut" path="res://scripts/floor.gd" id="1_1lgw5"]
 [ext_resource type="ArrayMesh" uid="uid://b25byks6awdwq" path="res://assets/naturePack_001.obj" id="1_32lhk"]
@@ -9,6 +9,8 @@
 [ext_resource type="Script" uid="uid://b3d2ogletl3a8" path="res://scripts/score_ui.gd" id="7_0uv0p"]
 [ext_resource type="PackedScene" uid="uid://ddnqviyn0vkq4" path="res://scenes/Generator.tscn" id="8_b3faq"]
 [ext_resource type="PackedScene" uid="uid://b8j3k4m5n6o7p8q9" path="res://scenes/PauseMenu.tscn" id="9_pause"]
+[ext_resource type="Script" path="res://scripts/timer_ui.gd" id="10_timer"]
+[ext_resource type="PackedScene" uid="uid://c1d2e3f4g5h6i7j8" path="res://scenes/UpgradeMenu.tscn" id="11_upgrade"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_d1c63"]
 
@@ -71,7 +73,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.990664, 3.3224995, -20.389
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
-[node name="Label" type="Label" parent="CanvasLayer"]
+[node name="ScoreLabel" type="Label" parent="CanvasLayer"]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -81,7 +83,23 @@ grow_horizontal = 0
 horizontal_alignment = 2
 script = ExtResource("7_0uv0p")
 
+[node name="TimerLabel" type="Label" parent="CanvasLayer"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -50.0
+offset_right = 50.0
+offset_bottom = 50.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 32
+text = "00:30"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("10_timer")
+
 [node name="Generator" parent="." instance=ExtResource("8_b3faq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.730091, 4.252497, -8.4254465)
 
 [node name="PauseMenu" parent="." instance=ExtResource("9_pause")]
+
+[node name="UpgradeMenu" parent="." instance=ExtResource("11_upgrade")]
