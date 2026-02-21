@@ -1,0 +1,22 @@
+[gd_scene load_steps=2 format=3 uid="uid://n42nnvby3lrs"]
+
+[ext_resource type="Script" uid="uid://blhvx8ltoe8w5" path="res://scripts/floor_with_hole.gd" id="1_floor_hole"]
+
+[node name="FloorWithHole" type="StaticBody3D"]
+script = ExtResource("1_floor_hole")
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="FloorBox" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+size = Vector3(100, 1, 100)
+
+[node name="HoleCylinder" type="CSGCylinder3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.45559, 0.5, -13.793)
+operation = 2
+radius = 1.5
+height = 1.5
+
+[node name="DepthCylinder" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.45559, -6, -13.793)

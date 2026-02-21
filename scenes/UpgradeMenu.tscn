@@ -109,6 +109,50 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 18
 text = "Comprar (15)"
 
+[node name="ExtraTimeUpgrade" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/UpgradeContainer"]
+layout_mode = 2
+
+[node name="UpgradeInfo" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/UpgradeContainer/ExtraTimeUpgrade"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="UpgradeName" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/UpgradeContainer/ExtraTimeUpgrade/UpgradeInfo"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Tiempo Extra"
+
+[node name="UpgradeDescription" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/UpgradeContainer/ExtraTimeUpgrade/UpgradeInfo"]
+layout_mode = 2
+text = "Añade 5 segundos al tiempo de cada ronda"
+
+[node name="BuyButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/UpgradeContainer/ExtraTimeUpgrade"]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Comprar (5)"
+
+[node name="BiggerPitUpgrade" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/UpgradeContainer"]
+layout_mode = 2
+
+[node name="UpgradeInfo" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/UpgradeContainer/BiggerPitUpgrade"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="UpgradeName" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/UpgradeContainer/BiggerPitUpgrade/UpgradeInfo"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Hueco Más Grande"
+
+[node name="UpgradeDescription" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/UpgradeContainer/BiggerPitUpgrade/UpgradeInfo"]
+layout_mode = 2
+text = "Aumenta el radio del hueco en 0.5 unidades"
+
+[node name="BuyButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/UpgradeContainer/BiggerPitUpgrade"]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Comprar (20)"
+
 [node name="Separator3" type="Control" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
@@ -121,4 +165,6 @@ text = "Continuar Jugando"
 
 [connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/UpgradeContainer/DoubleSpawnUpgrade/BuyButton" to="." method="_on_double_spawn_buy_pressed"]
 [connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/UpgradeContainer/FasterSpawnUpgrade/BuyButton" to="." method="_on_faster_spawn_buy_pressed"]
+[connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/UpgradeContainer/ExtraTimeUpgrade/BuyButton" to="." method="_on_extra_time_buy_pressed"]
+[connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/UpgradeContainer/BiggerPitUpgrade/BuyButton" to="." method="_on_bigger_pit_buy_pressed"]
 [connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ContinueButton" to="." method="_on_continue_button_pressed"]
